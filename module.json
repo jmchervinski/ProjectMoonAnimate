@@ -1,0 +1,28 @@
+{
+  "id": "pmttrpg-automated-animations",
+  "title": "Project Moon TTRPG - Automated Animations",
+  "description": "Plays Automated Animations when a weapon attack is rolled from a Project Moon TTRPG character or NPC sheet.",
+  "version": "0.1.0",
+  "authors": [{ "name": "jmchervinski" }],
+  "compatibility": { "minimum": "13", "verified": "14" },
+  "esmodules": ["scripts/main.js"],
+  "languages": [
+    { "lang": "en", "name": "English", "path": "lang/en.json" },
+    { "lang": "pt-BR", "name": "Português (Brasil)", "path": "lang/pt-BR.json" }
+  ],
+  "relationships": {
+    "systems": [
+      { "id": "projectmoonttrpg", "type": "system", "compatibility": {} }
+    ],
+    "requires": [
+      { "id": "autoanimations", "type": "module", "compatibility": {} },
+      { "id": "sequencer", "type": "module", "compatibility": {} }
+    ],
+    "recommends": [
+      { "id": "automated-animations-for-all", "type": "module", "compatibility": {} }
+    ]
+  },
+  "url": "https://github.com/jmchervinski/ProjectMoonAnimate",
+  "manifest": "https://raw.githubusercontent.com/jmchervinski/ProjectMoonAnimate/main/module.json",
+  "download": "https://github.com/jmchervinski/ProjectMoonAnimate/archive/refs/heads/main.zip"
+}

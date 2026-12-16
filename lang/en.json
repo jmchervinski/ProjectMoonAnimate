@@ -1,0 +1,17 @@
+{
+  "PMAA.Settings.Enabled.Name": "Play attack animations",
+  "PMAA.Settings.Enabled.Hint": "Play Automated Animations when a weapon attack is rolled from a Project Moon TTRPG sheet.",
+  "PMAA.Settings.Trigger.Name": "When to play",
+  "PMAA.Settings.Trigger.Hint": "Roll: as soon as the attacker rolls. Clash: when the clash is resolved. Hit: only when the attack connects.",
+  "PMAA.Settings.Trigger.Declare": "On the attack roll",
+  "PMAA.Settings.Trigger.Clash": "When the clash resolves",
+  "PMAA.Settings.Trigger.Hit": "Only when the attack hits",
+  "PMAA.Settings.NoTarget.Name": "Animate attacks without a target",
+  "PMAA.Settings.NoTarget.Hint": "Also play the animation when a weapon is rolled without choosing a target (it plays on the attacker, or on your Foundry targets).",
+  "PMAA.Settings.UseUserTargets.Name": "Fall back to Foundry targets",
+  "PMAA.Settings.UseUserTargets.Hint": "When the system gives no target, use the tokens you targeted with Foundry's targeting tool (T key).",
+  "PMAA.Settings.Debug.Name": "Debug logging",
+  "PMAA.Settings.Debug.Hint": "Log every attack the module sees to the browser console (F12).",
+  "PMAA.Notify.NoAA": "Project Moon Animations: the Automated Animations module (autoanimations) is not active.",
+  "PMAA.Notify.AAFAActive": "Project Moon Animations: 'Automated Animations For All' is also active. If an attack animation plays twice, turn off its 'Check item' setting or disable that module."
+}

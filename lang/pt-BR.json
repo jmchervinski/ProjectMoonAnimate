@@ -1,0 +1,17 @@
+{
+  "PMAA.Settings.Enabled.Name": "Tocar animações de ataque",
+  "PMAA.Settings.Enabled.Hint": "Toca as animações do Automated Animations quando um ataque de arma é rolado na ficha do Project Moon TTRPG.",
+  "PMAA.Settings.Trigger.Name": "Quando tocar",
+  "PMAA.Settings.Trigger.Hint": "Rolagem: assim que o atacante rola. Clash: quando o clash é resolvido. Acerto: só quando o ataque acerta.",
+  "PMAA.Settings.Trigger.Declare": "Na rolagem do ataque",
+  "PMAA.Settings.Trigger.Clash": "Quando o clash é resolvido",
+  "PMAA.Settings.Trigger.Hit": "Só quando o ataque acerta",
+  "PMAA.Settings.NoTarget.Name": "Animar ataques sem alvo",
+  "PMAA.Settings.NoTarget.Hint": "Também toca a animação quando a arma é rolada sem escolher alvo (toca no próprio atacante, ou nos alvos marcados no Foundry).",
+  "PMAA.Settings.UseUserTargets.Name": "Usar os alvos do Foundry como reserva",
+  "PMAA.Settings.UseUserTargets.Hint": "Quando o sistema não informa alvo, usa os tokens marcados com a ferramenta de alvo do Foundry (tecla T).",
+  "PMAA.Settings.Debug.Name": "Log de depuração",
+  "PMAA.Settings.Debug.Hint": "Registra no console do navegador (F12) cada ataque que o módulo detecta.",
+  "PMAA.Notify.NoAA": "Project Moon Animations: o módulo Automated Animations (autoanimations) não está ativo.",
+  "PMAA.Notify.AAFAActive": "Project Moon Animations: o 'Automated Animations For All' também está ativo. Se a animação tocar duas vezes, desligue a opção 'Check item' dele ou desative esse módulo."
+}
