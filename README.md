@@ -59,9 +59,15 @@ api.play(token, item, Array.from(game.user.targets));
 
 | Hook do sistema | Quando dispara | Uso |
 | --- | --- | --- |
-| `projectmoonttrpg.onAttackRoll` (com `templateData`) | atacante rola o ataque com alvo | modo "Na rolagem" |
+| `updateChatMessage` (card de ataque com `clashState` pendente) | atacante declara o ataque com alvo | modo "Na rolagem" |
 | `projectmoonttrpg.onAttackRoll` (com `clash`) | clash resolvido | modo "Clash" |
 | `pmttrpg.attackConnected` | o ataque acertou | modo "Acerto" |
 | `createChatMessage` (card `move-card` sem alvo) | arma rolada sem alvo | "Animar ataques sem alvo" |
+
+## Se a animação não tocar
+
+1. Ligue **Log de depuração** nas configurações do módulo. Se o Automated Animations não achar animação para o nome da arma, aparece um aviso na tela.
+2. Abra o console (F12) e role o ataque: as linhas `pmttrpg-automated-animations |` mostram o que o módulo detectou (arma, atacante, alvo).
+3. Confira se os tokens do atacante e do alvo estão na cena atual.
 
 Cada ataque é processado em um único cliente; o Sequencer replica a animação para todos.

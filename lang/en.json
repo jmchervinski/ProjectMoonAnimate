@@ -13,5 +13,6 @@
   "PMAA.Settings.Debug.Name": "Debug logging",
   "PMAA.Settings.Debug.Hint": "Log every attack the module sees to the browser console (F12).",
   "PMAA.Notify.NoAA": "Project Moon Animations: the Automated Animations module (autoanimations) is not active.",
-  "PMAA.Notify.AAFAActive": "Project Moon Animations: 'Automated Animations For All' is also active. If an attack animation plays twice, turn off its 'Check item' setting or disable that module."
+  "PMAA.Notify.AAFAActive": "Project Moon Animations: 'Automated Animations For All' is also active. If an attack animation plays twice, turn off its 'Check item' setting or disable that module.",
+  "PMAA.Notify.NoMatch": "Project Moon Animations: Automated Animations found no animation for '{name}'. Create an entry with that name in its Automatic Recognition menu."
 }
