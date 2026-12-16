@@ -138,8 +138,9 @@ function automatedAnimations() {
  * @param {Token[]} [args.targets]  target token placeables
  * @param {boolean} [args.hit]      whether the attack connected; undefined = unknown
  * @param {string} [args.key]       de-duplication key
+ * @param {boolean} [args.keep]     keep the key for the whole session
  */
-async function play({ source, item, targets = [], hit, key }) {
+async function play({ source, item, targets = [], hit, key, keep = false }) {
   if (!setting("enabled")) return;
   if (!source || !item) {
     log("skipped: no source token or no item", { source, item });
@@ -148,7 +149,7 @@ async function play({ source, item, targets = [], hit, key }) {
   if (key) {
     if (played.has(key)) return;
     played.add(key);
-    setTimeout(() => played.delete(key), 30_000);
+    if (!keep) setTimeout(() => played.delete(key), 30_000);
   }
 
   const api = automatedAnimations();
@@ -165,7 +166,10 @@ async function play({ source, item, targets = [], hit, key }) {
 
   log(`playing '${item.name}'`, { source: source.name, targets: targets.map((t) => t.name), hit });
   try {
-    await api.playAnimation(source, item, options);
+    const handler = await api.playAnimation(source, item, options);
+    if (!handler && setting("debug")) {
+      ui.notifications?.warn(game.i18n.format("PMAA.Notify.NoMatch", { name: item.name }));
+    }
   } catch (err) {
     console.error(`${MODULE_ID} | Automated Animations failed for '${item.name}'`, err);
   }
@@ -176,28 +180,56 @@ async function play({ source, item, targets = [], hit, key }) {
 /* -------------------------------------------- */
 
 /**
- * `projectmoonttrpg.onAttackRoll` fires twice per targeted attack:
- *  1. when the attacker rolls (payload has `templateData`), on the attacker's client;
- *  2. when the clash is resolved (payload has `clash`), on the resolving client.
+ * A targeted weapon attack does not roll right away: the system posts an
+ * attack card (a chat message carrying `flags.projectmoonttrpg.clashState`)
+ * and waits for the target to retaliate. The card is first created empty and
+ * then filled with the clash state, so the "declare" moment is the first
+ * update of the attacker's own card while the clash is still pending.
+ */
+function onUpdateChatMessage(message, _changes, _options, userId) {
+  if (setting("trigger") !== TRIGGERS.DECLARE) return;
+  if (userId !== game.user.id) return;
+  if (message.author?.id !== game.user.id) return;
+
+  const state = message.getFlag?.(SYSTEM_ID, "clashState");
+  if (!state?.attackerItemId || state.phase !== "pending") return;
+
+  const key = `declare:${message.id}`;
+  if (played.has(key)) return;
+
+  const source = tokenFrom(state.attackerTokenId)
+    ?? tokenForActor(game.actors.get(state.attackerActorId));
+  const actor = source?.actor ?? game.actors.get(state.attackerActorId);
+  const item = actor?.items.get(state.attackerItemId);
+  const targetActor = game.actors.get(state.targetActorId);
+  const target = tokenFrom(state.targetTokenId) ?? tokenForActor(targetActor);
+
+  log("attack card declared", { item: item?.name, source: source?.name, target: target?.name, state });
+  play({ source, item, targets: [target], key, keep: true });
+}
+
+/**
+ * `projectmoonttrpg.onAttackRoll` with a `clash` payload fires when the
+ * clash is resolved, on the client that resolves it.
  */
 function onAttackRoll(context) {
   const payload = context?.payload ?? {};
-  const phase = payload.clash ? TRIGGERS.CLASH : TRIGGERS.DECLARE;
-  if (setting("trigger") !== phase) return;
+  if (!payload.clash || setting("trigger") !== TRIGGERS.CLASH) return;
 
   const actor = payload.actor ?? context.actor ?? null;
   const item = payload.item ?? (payload.itemId ? actor?.items.get(payload.itemId) : null);
   const source = tokenForActor(actor, payload.tokenId);
   const target = tokenFrom(payload.targetTokenId)
-    ?? tokenFrom(payload.targetToken)
-    ?? tokenForActor(payload.targetActor ?? game.actors.get(payload.targetActorId));
+    ?? tokenForActor(game.actors.get(payload.targetActorId));
 
+  log("clash resolved", { item: item?.name, source: source?.name, target: target?.name });
   play({ source, item, targets: [target] });
 }
 
 /** `pmttrpg.attackConnected`: fires after a clash only when an attack lands. */
 function onAttackConnected(payload) {
   if (setting("trigger") !== TRIGGERS.HIT) return;
+  log("attack connected", { item: payload?.item?.name });
   const source = tokenForActor(payload?.attacker);
   const target = tokenForActor(payload?.defender);
   play({ source, item: payload?.item, targets: [target], hit: true });
@@ -231,6 +263,7 @@ function onCreateChatMessage(message, _options, userId) {
   }
 
   const source = tokenForActor(actor, message.speaker?.token ?? card.dataset.tokenId);
+  log("no-target roll", { item: item.name, source: source?.name });
   play({ source, item, key: message.id });
 }
 
@@ -246,6 +279,7 @@ Hooks.once("ready", () => {
     ui.notifications?.info(game.i18n.localize("PMAA.Notify.AAFAActive"));
   }
 
+  Hooks.on("updateChatMessage", onUpdateChatMessage);
   Hooks.on("projectmoonttrpg.onAttackRoll", onAttackRoll);
   Hooks.on("pmttrpg.attackConnected", onAttackConnected);
   Hooks.on("createChatMessage", onCreateChatMessage);

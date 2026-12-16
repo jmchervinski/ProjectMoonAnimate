@@ -13,5 +13,6 @@
   "PMAA.Settings.Debug.Name": "Log de depuração",
   "PMAA.Settings.Debug.Hint": "Registra no console do navegador (F12) cada ataque que o módulo detecta.",
   "PMAA.Notify.NoAA": "Project Moon Animations: o módulo Automated Animations (autoanimations) não está ativo.",
-  "PMAA.Notify.AAFAActive": "Project Moon Animations: o 'Automated Animations For All' também está ativo. Se a animação tocar duas vezes, desligue a opção 'Check item' dele ou desative esse módulo."
+  "PMAA.Notify.AAFAActive": "Project Moon Animations: o 'Automated Animations For All' também está ativo. Se a animação tocar duas vezes, desligue a opção 'Check item' dele ou desative esse módulo.",
+  "PMAA.Notify.NoMatch": "Project Moon Animations: o Automated Animations não achou animação para '{name}'. Crie uma entrada com esse nome no menu Automatic Recognition."
 }

@@ -2,7 +2,7 @@
   "id": "pmttrpg-automated-animations",
   "title": "Project Moon TTRPG - Automated Animations",
   "description": "Plays Automated Animations when a weapon attack is rolled from a Project Moon TTRPG character or NPC sheet.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "authors": [{ "name": "jmchervinski" }],
   "compatibility": { "minimum": "13", "verified": "14" },
   "esmodules": ["scripts/main.js"],
